@@ -21,6 +21,11 @@
     .media-box video,
     .media-box img { width: 100%; height: auto; display: block; }
     .media-box img.square { aspect-ratio: 1 / 1; object-fit: cover; }
+
+    @media (max-width: 700px) {
+      .media-box, .media-box.w-420, .media-box.w-266, .media-box.half { max-width: 100%; }
+      .selected-entry { padding: 24px 0; }
+    }
   </style>
 </head>
 <body>
