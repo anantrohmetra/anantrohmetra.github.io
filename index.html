@@ -78,7 +78,7 @@
     }
     .featured {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: start;
       gap: 24px;
       padding: 18px 24px 20px;
@@ -107,6 +107,22 @@
       text-underline-offset: 4px;
     }
     .selected-box:hover { background: #111; color: #fff; }
+
+    /* ── Ella comic-style link box (matches Selected Projects) ── */
+    .featured-item h3 a.comic-box {
+      display: inline-block;
+      background: #fff;
+      color: #111;
+      border: 3px solid #111;
+      box-shadow: 4px 4px 0 #111;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .featured-item h3 a.comic-box:hover { background: #111; color: #fff; }
 
     /* ── Mobile ────────────────────────────────────── */
     @media (max-width: 700px) {
@@ -178,6 +194,12 @@
 
   <div class="featured-wrap">
   <div class="featured">
+    <div class="featured-item">
+      <video controls preload="none" poster="media/thumb-ella.jpg">
+        <source src="media/ella-zoom.mp4" type="video/mp4">
+      </video>
+      <h3><a href="projects/ella.html" class="comic-box">MEET ELLA !</a></h3>
+    </div>
     <div class="featured-item">
       <video controls preload="none" poster="media/thumb-leapmotion-kochi-cropped.jpg">
         <source src="media/leapmotion-kochi-cropped.mp4" type="video/mp4">
