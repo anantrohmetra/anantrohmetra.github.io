@@ -24,7 +24,8 @@
         </video>
       </div>
 
-      <p style="margin-top: 28px;">Ella is a two-octave digital musical instrument with a keyboard, a microphone and a screen. It started with the idea of an ergonomic keyboard. The design of MIDI keyboards comes from the piano. A piano suits a player sitting on a stool with 88 keys, but keyboards now often sit on tables and sometimes have only 24 keys. Ella explores how the positions of the keys can make a small instrument faster and more comfortable to play. The layout is inspired by the Buchla Skylab touch pad. It is an inward-facing keyboard split into two parts, which reduces wrist movement.</p>
+      <p style="margin-top: 28px;">Ella explores call and response where the player plays a melody and the instrument generates a response based on the melody in the form of a counter melody or chords. The interface is a two-octave keyboard, a microphone and a screen. Its keys are inspired by the Buchla Skylab.</p>
+      <p>A microphone lets the player play the instrument as a percussion instrument, and a neural network changes its timbre to make it sound like a darbouka. It runs Karplus-Strong and granular synthesis in Pure Data.</p>
       <div class="video-wrap" style="max-width: 680px; margin: 0 0 28px;">
         <video controls preload="none" poster="../media/thumb-ella.jpg">
           <source src="../media/ella-zoom.mp4" type="video/mp4">
@@ -35,18 +36,19 @@
         <div class="subsection-heading">Keyboard</div>
         <img class="img-centered" src="../media/ella-keyboard.jpg" alt="Top view of the finished keyboard with silicone keys">
 
+        <p>The design of MIDI keyboards comes from the piano. A piano suits a player sitting on a stool with 88 keys, but keyboards now often sit on tables and sometimes have only 24 keys. The layout is inspired by the Buchla Skylab touch pad to make a more ergonomic keyboard design.</p>
         <p>Each key is made of silicone, which gives the player tactile feedback when pressed. Grey and black keys help the player find their way between the sharp and neutral notes.</p>
         <p>The first attempt used velostat, a force-sensitive material, for 24 sensors. The Arduino GIGA did not have enough analog pins, the signal was noisy and the baseline value of the sensors was unreliable. The design moved to capacitive touch sensors connected to copper tape. Placing the tape under the silicone buttons made the presses less reliable, with unstable note-on and note-off events. The copper tape is now routed through the buttons so that it is exposed on their surfaces. A later iteration will embed copper wire in the silicone.</p>
         <img class="img-centered" src="../media/ella-velostat.jpg" alt="Velostat force-sensitive sensors wired to the Arduino">
 
-        <p>The silicone buttons were cured in a mould, which was designed and photographed as part of the build. The material was chosen for the tactile feel of each press.</p>
+        <p>The silicone buttons were cured in a mould which was 3D printed.</p>
         <img class="img-centered" src="../media/ella-silicone-keys.jpg" alt="Cured silicone keys beside their mould tray">
 
       </div>
 
       <div class="subsection">
         <div class="subsection-heading">Voice from the microphone</div>
-        <p>A MEMS microphone lets the player bring in their own sound. The audio runs through a neural network in Pure Data, using IRCAM's nn~ object with the darbouka_onnx model. This timbre transfer makes any audio input sound like a darbouka. The microphone changes the instrument from a keyboard that only produces notes into one that also responds to the physical sound of the player.</p>
+        <p>A MEMS microphone lets the player bring in their own sound. The audio runs through a neural network in Pure Data, using IRCAM's nn~ object with the darbouka_onnx model. This timbre transfer makes any audio input sound like a darbouka.</p>
         <img class="img-centered" src="../media/ella-microphone.jpg" alt="MEMS microphone breakout board held in hand">
 
       </div>
@@ -56,7 +58,7 @@
         <p>Ella also explores co-creation between the player and the machine through call and response. The player plays a melody on the keyboard, which is the call. The instrument analyses the melody and plays back a melodic phrase or chord, which is the response. The project began with rule-based responses and later added machine learning.</p>
         <p><strong>Question and answer.</strong> The response plays the call's notes back in reverse, so the answer mirrors the question. With some probability a note is swapped for a random note from the same call, or varied slightly in pitch and velocity. Two potentiometers set those two probabilities.</p>
         <p><strong>Tonic and fifth.</strong> An earlier version emphasised the tonic and the fifth of the key. The response alternates between the root and the fifth, so it always sounds grounded. Random notes are mixed in so that it does not become predictable.</p>
-        <p><strong>Chords.</strong> The touched notes are snapped to the C major scale and turned into a four-note chord, made of a bass note and three chord notes. The chord plays in the next window. If a window is empty, the previous chord is inverted, so its lowest note moves up an octave.</p>
+        <p><strong>Chords.</strong> The touched notes are turned into a four-note chord, made of a bass note and three chord notes. The chord plays in the next window. If a window is empty, the previous chord is inverted, so its lowest note moves up an octave.</p>
         <p><strong>Learning from examples.</strong> The machine learning version uses K-Nearest Neighbour. In teach mode, the player records calls and their responses, and each pair is saved to a CSV file. When a new call is played, the instrument compares it with every saved call. It compares the contour and rhythm of the melody, not the exact pitches, so the comparison works in any key and at any tempo. It picks one of the three closest saved calls, with the nearest most likely. That response is moved to start on the new call's first note and played at the new call's timing. The answers therefore come from the examples the player recorded.</p>
         <p>Each algorithm is selected with encoder 1 on the first page. The length of the call and the response can be set in BPM and beats, so the same algorithms work at different tempos.</p>
       </div>
