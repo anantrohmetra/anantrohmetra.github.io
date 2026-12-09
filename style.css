@@ -163,6 +163,9 @@ header p {
 
 .project-body {
   padding: 32px 0;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .project-body p {
@@ -224,8 +227,10 @@ header p {
 .video-wrap video {
   position: relative;
   height: auto;
-  border-radius: 6px;
-  background: transparent;
+  border-radius: 0;
+  background: #fff;
+  border: 2px solid #111;
+  padding: 2px;
 }
 
 /* Videos and images are left-aligned with the text column */
@@ -296,6 +301,41 @@ header p {
 }
 
 .gallery img { width: 100%; display: block; }
+
+/* Image frame: thin dark border on a white mat, like the comic boxes */
+.gallery img,
+.img-centered {
+  background: #fff;
+  border: 2px solid #111;
+  padding: 2px;
+}
+
+/* A gallery with a single image keeps its original half-width size and sits centred */
+.gallery:has(> :only-child) {
+  grid-template-columns: 316px;
+  justify-content: center;
+  max-width: none;
+}
+
+/* Captions under images */
+.fig { margin: 0; }
+.caption {
+  font-size: 0.76rem;
+  color: #444;
+  text-align: center;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* ── Centre all media ─────────────────────────── */
+/* !important overrides the inline margin-left:0 set on some project pages */
+.video-wrap,
+.gallery,
+.img-centered,
+.audio-wrap {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
 
 /* ── Footer ───────────────────────────────────── */
 footer {

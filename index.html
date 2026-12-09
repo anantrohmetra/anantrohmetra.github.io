@@ -25,7 +25,7 @@
     .container      { max-width: 1300px; padding: 0 64px; }
     h1              { font-size: 1.8rem; margin-bottom: 14px; }
     header p        { font-size: 1.06rem; max-width: 760px; }
-    .header-image   { width: 120px; clip-path: inset(0 0 10% 0); }
+    .header-image   { width: 140px; clip-path: inset(0 0 10% 0); }
     .header-content { gap: 56px; align-items: center; }
 
     /* ── Category columns ─────────────────────────── */
@@ -88,6 +88,14 @@
     .featured-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #111; }
     .featured-item video,
     .featured-item img { filter: grayscale(100%); }
+    /* Comic-style frame, matching the MEET ELLA and Selected Projects boxes */
+    .featured-item video,
+    .featured-item img {
+      background: #fff;
+      border: 3px solid #111;
+      padding: 2px;
+      margin-right: 6px;
+    }
     .featured-item h3 { font-size: 0.95rem; font-weight: normal; margin: 8px 0 3px; min-height: 52px; }
     .featured-item h3 a { color: inherit; }
 
@@ -139,7 +147,7 @@
 
       .header-content { gap: 16px; align-items: flex-start; }
 
-      .header-image { width: 72px; }
+      .header-image { width: 84px; }
 
       header p { font-size: 0.92rem; max-width: 100%; }
 
@@ -201,10 +209,10 @@
       <h3><a href="projects/ella.html" class="comic-box">MEET ELLA !</a></h3>
     </div>
     <div class="featured-item">
-      <video controls preload="none" poster="media/thumb-leapmotion-kochi-cropped.jpg">
-        <source src="media/leapmotion-kochi-cropped.mp4" type="video/mp4">
+      <video controls preload="none" poster="media/thumb-markov-chain-cropped.jpg">
+        <source src="media/markov-chain-cropped.mp4" type="video/mp4">
       </video>
-      <h3><a href="projects/leap-motion.html">Leap Motion Instrument</a></h3>
+      <h3><a href="projects/markov-fm-synthesis.html">Markov</a></h3>
     </div>
     <div class="featured-item">
       <video controls preload="none" poster="media/thumb-theremin-1.jpg">
@@ -213,14 +221,14 @@
       <h3><a href="projects/pseudo-theremin.html">Pseudo-Theremin</a></h3>
     </div>
     <div class="featured-item">
-      <video controls preload="none" poster="media/thumb-markov-chain-cropped.jpg">
-        <source src="media/markov-chain-cropped.mp4" type="video/mp4">
-      </video>
-      <h3><a href="projects/markov-fm-synthesis.html">Markov</a></h3>
-    </div>
-    <div class="featured-item">
       <img src="media/Field-4-2.jpg" alt="Brahma Field 4 assembly">
       <h3><a href="projects/ambisonic.html">Brahma Ambisonic Microphones</a></h3>
+    </div>
+    <div class="featured-item">
+      <video controls preload="none" poster="media/thumb-amazon.jpg">
+        <source src="media/Aliisa_Anant_Amazon_clip.mp4" type="video/mp4">
+      </video>
+      <h3><a href="projects/amazon.html">Amazon</a></h3>
     </div>
   </div>
   </div>
@@ -234,8 +242,6 @@
           <div class="nav-links">
             <a href="projects/synthesizer.html">Distant Glove</a>
             <a href="projects/diy-instruments.html">Analog Circuits</a>
-            <a href="projects/ultrasonic-crossfader.html">Ultrasonic Crossfader</a>
-            <a href="projects/machine-drum.html">Machine Drum</a>
           </div>
         </div>
       </div>
@@ -245,6 +251,7 @@
       <div class="cat-label">Compositions</div>
       <div class="cat-content">
         <div class="nav-links">
+          <a href="projects/markov-fm-synthesis.html">Markov</a>
           <a href="projects/kala.html">Livecode.blr</a>
           <a href="projects/vinyl-record.html">Animal Society VA Vinyl</a>
           <a href="projects/metamorphosis.html">Metamorphosis</a>
@@ -267,7 +274,7 @@
       <div class="cat-label">Text</div>
       <div class="cat-content">
         <div class="nav-links">
-          <a href="projects/blogs.html">History of Electronic Music Instruments</a>
+          <a href="projects/blogs.html">Historic Overview of Electronic Musical Instruments</a>
           <a href="projects/sonic-interaction.html">Sonic Feedback During Container Filling</a>
         </div>
       </div>

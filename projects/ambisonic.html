@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brahma Ambisonic Microphones — Anant Rohmetra</title>
   <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Same sizing and placement as the Brahma pair on the Selected Projects page */
+    .brahma-pair { grid-template-columns: repeat(2, 408px); justify-content: center; max-width: none; }
+    @media (max-width: 700px) { .brahma-pair { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 
@@ -22,24 +27,26 @@
       <div class="subsection">
         <div class="subsection-heading">Assembling Brahma Field 4</div>
         <p>The project began with 3D printing the tetrahedral array to build a first-order Ambisonic microphone. 14mm capsules were mounted on the array and connected to a 12-pin DIN XLR connector using a simple P48 phantom power circuit.</p>
-        <div class="gallery">
-          <img src="../media/Field-4.jpg" alt="Brahma Field 4 tetrahedral array">
-          <img src="../media/Field-4-2.jpg" alt="Brahma Field 4 assembly">
+        <div class="gallery brahma-pair">
+          <figure class="fig"><img src="../media/Field-4-rotated.jpg" alt="Brahma Field 4 tetrahedral array"></figure>
+          <figure class="fig"><img src="../media/Field-4-2.jpg" alt="Brahma Field 4 assembly"></figure>
         </div>
+        <p class="caption">Field 4 capsule array</p>
       </div>
 
       <div class="subsection">
         <div class="subsection-heading">ZoomxBrahma</div>
         <p>The assembled microphone was calibrated against an Earthworks reference microphone to characterise the capsule responses across the array. The calibration process is documented below.</p>
         <div class="gallery">
-          <img src="../media/Brahma-in-Zoom.jpg" alt="Brahma microphone in Zoom recorder">
-          <img src="../media/Brahma-in-Zoom-2.jpg" alt="Brahma microphone setup">
+          <figure class="fig"><img src="../media/Brahma-in-Zoom.jpg" alt="Brahma microphone in Zoom recorder"></figure>
+          <figure class="fig"><img src="../media/Brahma-in-Zoom-2.jpg" alt="Brahma microphone setup"></figure>
         </div>
-        <div class="video-wrap" style="max-width: 408px;">
+      <p class="caption">Hacking Zoom recorder to make an ambisonic Microphone</p>
+        <figure class="fig"><div class="video-wrap" style="max-width: 408px;">
           <video controls preload="none" poster="../media/thumb-calibration.jpg">
             <source src="../media/CALIBRATION.MP4" type="video/mp4">
           </video>
-        </div>
+        </div><figcaption class="caption">Recording sine sweeps for calibration</figcaption></figure>
       </div>
 
       <div class="subsection">
